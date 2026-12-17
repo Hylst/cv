@@ -10,7 +10,16 @@
  */
 
 import { ParticleNetwork } from './particles.js';
-import { SKILLS_DATA, PROJECTS_DATA, CERTIFICATIONS_DATA, DIPLOMAS_DATA, TIMELINE_DATA } from './data.js';
+import {
+    SKILLS_DATA,
+    PORTAL_DATA,
+    PLATFORMS_PROJECTS_DATA,
+    OTHER_PLATFORMS_DATA,
+    OTHER_PROJECTS_DATA,
+    CERTIFICATIONS_DATA,
+    DIPLOMAS_DATA,
+    TIMELINE_DATA
+} from './data.js';
 import { activateRetroMode } from './utils.js';
 import {
     renderSkills,
@@ -50,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Error rendering skills:', e);
     }
     try {
-        renderProjects(PROJECTS_DATA);
+        renderProjects(PORTAL_DATA, PLATFORMS_PROJECTS_DATA, OTHER_PLATFORMS_DATA, OTHER_PROJECTS_DATA);
         console.log('Projects rendered');
     } catch (e) {
         console.error('Error rendering projects:', e);

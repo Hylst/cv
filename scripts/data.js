@@ -397,163 +397,504 @@ export const TIMELINE_DATA = [
     }
 ];
 
-export const PROJECTS_DATA = [
+// -----------------------------------------------------------------------------
+// PROJETS EN COURS : portail, plateformes, applications et autres plateformes
+// -----------------------------------------------------------------------------
+// Portail hylst.fr, point d'entrée vers les plateformes
+export const PORTAL_DATA = {
+    "id": "hylst-fr",
+    "name": "Portail Hylst",
+    "domain": "hylst.fr",
+    "url": "https://hylst.fr/",
+    "label": "Point d'entrée",
+    "description": "Le point d'entrée vers les sept plateformes Hylst (IT, Édu, IA, Neuro, Art, Apps et Games) : un même principe partout, gratuité, sobriété, données locales et respect de la vie privée.",
+    "linkLabel": "Ouvrir le portail"
+};
+
+// Plateformes et applications, regroupées pour les accordéons progressifs
+export const PLATFORMS_PROJECTS_DATA = [
+    {
+        "id": "it",
+        "name": "Hylst IT",
+        "kicker": "Développement, infrastructure & outils",
+        "domain": "it.hylst.fr",
+        "url": "https://it.hylst.fr/",
+        "image": "assets/screenshots/plateformes/it.webp",
+        "description": "Cours, mémos, quiz et outils sur les technologies de l'information, du code à l'infrastructure : Web, Python, Java, données, réseaux, systèmes embarqués, Docker, DevOps, cybersécurité, Green IT, accessibilité et gestion de projet.",
+        "apps": [
+            {
+                "id": "php",
+                "title": "Mémo PHP",
+                "description": "Mémo PHP : syntaxe, tableaux, fonctions, POO, sessions et PDO, avec des exemples pratiques.",
+                "url": "https://it.hylst.fr/php/",
+                "image": "assets/screenshots/apps/php.webp"
+            },
+            {
+                "id": "networks",
+                "title": "Mémo Réseaux",
+                "description": "Cours réseaux : modèle OSI, TCP/IP, adressage IP, DNS, routage et sécurité, avec un quiz de 165 questions.",
+                "url": "https://it.hylst.fr/networks/",
+                "image": "assets/screenshots/apps/networks.webp"
+            },
+            {
+                "id": "html",
+                "title": "Mémo HTML5",
+                "description": "Guide HTML5 de plus de 85 balises avec exemples visuels : structure, formulaires, médias et sémantique.",
+                "url": "https://it.hylst.fr/html/",
+                "image": "assets/screenshots/apps/html.webp"
+            },
+            {
+                "id": "css",
+                "title": "Mémo CSS3",
+                "description": "Guide CSS3 de plus de 150 propriétés et démonstrations : Flexbox, Grid, animations et responsive.",
+                "url": "https://it.hylst.fr/css/",
+                "image": "assets/screenshots/apps/css.webp"
+            },
+            {
+                "id": "javascript",
+                "title": "Mémo JavaScript",
+                "description": "Guide JavaScript ES6+ en 18 modules : syntaxe, DOM, asynchrone, démonstrations live et quiz.",
+                "url": "https://it.hylst.fr/javascript/",
+                "image": "assets/screenshots/apps/javascript.webp"
+            },
+            {
+                "id": "python",
+                "title": "Mémo Python",
+                "description": "Guide Python en 18 modules : syntaxe, fonctions, POO, asynchrone, data science et développement web.",
+                "url": "https://it.hylst.fr/python/",
+                "image": "assets/screenshots/apps/python.webp"
+            },
+            {
+                "id": "python-data",
+                "title": "Mémo Python Data & IA",
+                "description": "Python pour la data : NumPy, Pandas, Matplotlib et Scikit-learn, de la manipulation à la modélisation.",
+                "url": "https://it.hylst.fr/python_data/",
+                "image": "assets/screenshots/apps/python-data.webp"
+            },
+            {
+                "id": "python-web",
+                "title": "Mémo Python Web",
+                "description": "Python backend avec Flask, Django et FastAPI : API REST, ORM et déploiement.",
+                "url": "https://it.hylst.fr/python_web/",
+                "image": "assets/screenshots/apps/python-web.webp"
+            },
+            {
+                "id": "java",
+                "title": "Mémo Java",
+                "description": "Mémo Java : syntaxe, POO, collections, streams, threads et JVM.",
+                "url": "https://it.hylst.fr/java/",
+                "image": "assets/screenshots/apps/java.webp"
+            },
+            {
+                "id": "react",
+                "title": "Mémo React",
+                "description": "Guide React : JSX, composants, hooks, état et effets, avec démonstrations interactives.",
+                "url": "https://it.hylst.fr/react/",
+                "image": "assets/screenshots/apps/react.webp"
+            },
+            {
+                "id": "node-js",
+                "title": "Mémo Node.js",
+                "description": "Guide Node.js : event loop, modules, fichiers, HTTP et Express.",
+                "url": "https://it.hylst.fr/node_js/",
+                "image": "assets/screenshots/apps/node-js.webp"
+            },
+            {
+                "id": "devops",
+                "title": "Mémo DevOps",
+                "description": "Guide DevOps : Git, CI/CD, Docker, Kubernetes, infrastructure as code et monitoring.",
+                "url": "https://it.hylst.fr/devops/",
+                "image": "assets/screenshots/apps/devops.webp"
+            },
+            {
+                "id": "docker",
+                "title": "Mémo Docker",
+                "description": "Cours Docker : conteneurisation, Compose, Swarm, Kubernetes et sécurité.",
+                "url": "https://it.hylst.fr/docker/",
+                "image": "assets/screenshots/apps/docker.webp"
+            },
+            {
+                "id": "cybersecurite",
+                "title": "Mémo Cybersécurité",
+                "description": "Mémo interactif de cybersécurité, de l'attaque Red Team à la défense Blue Team.",
+                "url": "https://it.hylst.fr/cybersecurity/",
+                "image": "assets/screenshots/apps/cybersecurite.webp"
+            },
+            {
+                "id": "embedded",
+                "title": "Embedded Systems",
+                "description": "Mémo systèmes embarqués et IoT : Arduino, Raspberry Pi, microcontrôleurs, GPIO, I2C, SPI et RTOS.",
+                "url": "https://it.hylst.fr/embedded/",
+                "image": "assets/screenshots/apps/embedded.webp",
+                "status": "Bientôt"
+            },
+            {
+                "id": "ux-ui",
+                "title": "UX & UI",
+                "description": "Parcours de cadrage produit, recherche, design thinking, ergonomie, design systems et prototypage.",
+                "url": "https://it.hylst.fr/ux-ui/",
+                "image": "assets/screenshots/apps/ux-ui.webp"
+            },
+            {
+                "id": "gestion-projet-it",
+                "title": "Gestion de Projet IT",
+                "description": "Cours en 9 modules et 11 laboratoires : cadrage, planification, agilité, équipe, risques et dossier projet.",
+                "url": "https://it.hylst.fr/gestion-projet-it/",
+                "image": "assets/screenshots/apps/gestion-projet-it.webp"
+            },
+            {
+                "id": "hdtb",
+                "title": "HylstDevToolBox",
+                "description": "129 outils pour développeurs en 7 catégories : formatters, convertisseurs, générateurs, tests et aide-mémoire.",
+                "url": "https://it.hylst.fr/hdtb/",
+                "image": "assets/screenshots/apps/hdtb.webp"
+            },
+            {
+                "id": "heditor",
+                "title": "H Editor",
+                "description": "Éditeur de code 100 % front-end : coloration pour plus de 40 langages, aperçu Markdown et sauvegarde locale.",
+                "url": "https://it.hylst.fr/heditor/",
+                "image": "assets/screenshots/apps/heditor.webp"
+            },
+            {
+                "id": "keyboard-atlas",
+                "title": "Keyboard Atlas",
+                "description": "Apprendre les raccourcis clavier Windows, macOS, Linux et logiciels pro, avec quiz et mode arcade.",
+                "url": "https://it.hylst.fr/keyboard_atlas/",
+                "image": "assets/screenshots/apps/keyboard-atlas.webp"
+            },
+            {
+                "id": "green-it",
+                "title": "Green IT",
+                "description": "Le Green IT en clair : impact environnemental du numérique, éco-conception et outils interactifs.",
+                "url": "https://it.hylst.fr/greenit/",
+                "image": "assets/screenshots/apps/green-it.webp"
+            },
+            {
+                "id": "accessibilite",
+                "title": "Accessibilité",
+                "description": "Atelier RGAA, WCAG et ARIA : obstacles du numérique, situations concrètes, laboratoires et outils.",
+                "url": "https://it.hylst.fr/accessibilite/",
+                "image": "assets/screenshots/apps/accessibilite.webp"
+            },
+            {
+                "id": "souverainete-numerique",
+                "title": "Souveraineté Numérique",
+                "description": "Formation à la conformité IA, au RGPD et à l'IA Act : éthique, gouvernance des données et alternatives souveraines.",
+                "url": "https://it.hylst.fr/confidentialite_ia_rgpd_souverainete/",
+                "image": "assets/screenshots/apps/souverainete-numerique.webp"
+            }
+        ]
+    },
+    {
+        "id": "ia",
+        "name": "Hylst IA",
+        "kicker": "Comprendre l'IA et les données",
+        "domain": "ia.hylst.fr",
+        "url": "https://ia.hylst.fr/",
+        "image": "assets/screenshots/plateformes/ia.webp",
+        "description": "Comprendre l'IA et les données, expérimenter et garder la main : des applications pour apprendre, vérifier et pratiquer, avec des clés API et un historique qui restent locaux.",
+        "apps": [
+            {
+                "id": "explorons-l-ia",
+                "title": "Explorons l'IA",
+                "description": "Vulgarisation de l'intelligence artificielle : bases, machine learning, IA générative, usages, limites et éthique.",
+                "url": "https://ia.hylst.fr/explorons_l_ia/",
+                "image": "assets/screenshots/apps/explorons-l-ia.webp"
+            },
+            {
+                "id": "explorons-data-science",
+                "title": "Explorons la Data Science",
+                "description": "Parcours complet de data science en français : maths, statistiques, Python, machine learning, quiz et éditeur de code dans le navigateur.",
+                "url": "https://ia.hylst.fr/data_science_explorer/",
+                "image": "assets/screenshots/apps/explorons-data-science.webp"
+            },
+            {
+                "id": "boussole-ia",
+                "title": "Boussole IA",
+                "description": "Comprendre, choisir, mettre en œuvre et encadrer l'IA sans jargon : parcours, cas d'usage, labo et glossaire.",
+                "url": "https://ia.hylst.fr/boussole-ia/",
+                "image": "assets/screenshots/apps/boussole-ia.webp"
+            },
+            {
+                "id": "datalitteracie",
+                "title": "DataLittéracie",
+                "description": "Pédagogie du cycle de vie des données en manipulant : collecte, nettoyage, graphiques, prédiction et souveraineté.",
+                "url": "https://ia.hylst.fr/datalitteracie/",
+                "image": "assets/screenshots/apps/datalitteracie.webp"
+            },
+            {
+                "id": "automation",
+                "title": "Automation",
+                "description": "Mémo no/low-code et automatisation : n8n, agents IA, MCP et product building.",
+                "url": "https://ia.hylst.fr/automation/",
+                "image": "assets/screenshots/apps/automation.webp"
+            },
+            {
+                "id": "cogniai",
+                "title": "CogniAI",
+                "description": "Guide anti-illusion : apprendre avec l'IA sans perdre ses compétences, avec quiz, protocole A.C.T.E. et ressources scientifiques.",
+                "url": "https://ia.hylst.fr/cogniai/",
+                "image": "assets/screenshots/apps/cogniai.webp"
+            },
+            {
+                "id": "datalab",
+                "title": "DataLab Studio+",
+                "description": "Gestionnaire de bases SQL et NoSQL 100 % hors ligne : création, import, requêtes, graphiques et export.",
+                "url": "https://ia.hylst.fr/datalab/",
+                "image": "assets/screenshots/apps/datalab.webp"
+            },
+            {
+                "id": "mes-acolytes",
+                "title": "Mes Acolytes",
+                "description": "Chat avec 42 assistants IA spécialisés : professeurs, conseillers, experts et personnages, avec ses propres clés API.",
+                "url": "https://ia.hylst.fr/mes-acolytes/",
+                "image": "assets/screenshots/apps/mes-acolytes.webp"
+            }
+        ]
+    },
+    {
+        "id": "edu",
+        "name": "Hylst Édu",
+        "kicker": "Apprendre à son rythme",
+        "domain": "edu.hylst.fr",
+        "url": "https://edu.hylst.fr/",
+        "image": "assets/screenshots/plateformes/edu.webp",
+        "description": "Maths, sciences, musique et pensée critique : cours, méthodes, auto-évaluation et révisions sans compte, du primaire au post-bac.",
+        "apps": [
+            {
+                "id": "guide-maths",
+                "title": "Guide Maths",
+                "description": "Maths du primaire au post-bac : cours, exercices, quiz, simulateurs, flashcards et suivi de progression.",
+                "url": "https://edu.hylst.fr/guide_maths/",
+                "image": "assets/screenshots/apps/guide-maths.webp"
+            },
+            {
+                "id": "brevet",
+                "title": "Brevet",
+                "description": "Fiches, quiz et révisions pour le Brevet des collèges : progression, badges et fonctionnement hors ligne.",
+                "url": "https://edu.hylst.fr/brevet/",
+                "image": "assets/screenshots/apps/brevet.webp"
+            },
+            {
+                "id": "melo",
+                "title": "MéloDimensions",
+                "description": "Explorer les dimensions de la musique : physique du son, culture, technique et fonctions sociales, avec tutoriels et lecteur A/B.",
+                "url": "https://edu.hylst.fr/melo/",
+                "image": "assets/screenshots/apps/melo.webp"
+            },
+            {
+                "id": "etincelle",
+                "title": "Étincelle",
+                "description": "238 leçons interactives d'électricité, d'électronique et d'électrotechnique : schémas, simulations et quiz.",
+                "url": "https://edu.hylst.fr/etincelle/",
+                "image": "assets/screenshots/apps/etincelle.webp"
+            },
+            {
+                "id": "esprit-clair",
+                "title": "Esprit Clair",
+                "description": "Pensée critique en 13 modules : biais cognitifs, sophismes, vérification de l'information, laboratoires et exercices corrigés.",
+                "url": "https://edu.hylst.fr/esprit-clair/",
+                "image": "assets/screenshots/apps/esprit-clair.webp"
+            }
+        ]
+    },
+    {
+        "id": "neuro",
+        "name": "Hylst Neuro",
+        "kicker": "Comprendre et alléger",
+        "domain": "neuro.hylst.fr",
+        "url": "https://neuro.hylst.fr/",
+        "image": "assets/screenshots/plateformes/neuro.webp",
+        "description": "Reconnaître et comprendre la neuro-atypie, avec des méthodes, des astuces, des outils pour le quotidien et un espace sensoriel apaisant.",
+        "apps": [
+            {
+                "id": "neurodivers",
+                "title": "Explorons la NeuroDiversité",
+                "description": "Comprendre la neurodiversité et les profils neuro-atypiques : TDAH, autisme, troubles DYS, ressources et stratégies.",
+                "url": "https://neuro.hylst.fr/neurodivers/",
+                "image": "assets/screenshots/apps/neurodivers.webp"
+            },
+            {
+                "id": "easy-genie",
+                "title": "Easy Génie",
+                "description": "Dix outils pour alléger la charge mentale : décharge de pensées, tâches découpées, minuteur de focus, routines et lecteur adapté.",
+                "url": "https://neuro.hylst.fr/easy-genie/",
+                "image": "assets/screenshots/apps/easy-genie.webp"
+            },
+            {
+                "id": "bulle-sensorielle",
+                "title": "Bulle Sensorielle",
+                "description": "Espace sensoriel apaisant : mixeur de sons doux, visuels lents, minuteur de pauses et profils personnalisables.",
+                "url": "https://neuro.hylst.fr/bulle.sensorielle/",
+                "image": "assets/screenshots/apps/bulle-sensorielle.webp"
+            }
+        ]
+    },
+    {
+        "id": "art",
+        "name": "Hylst Art",
+        "kicker": "Créer, lire, écouter",
+        "domain": "art.hylst.fr",
+        "url": "https://art.hylst.fr/",
+        "image": "assets/screenshots/plateformes/art.webp",
+        "description": "Créations personnelles et univers numériques : littérature, musique, portfolio immersif, expériences graphiques et jeux.",
+        "apps": [
+            {
+                "id": "hylst-biblio",
+                "title": "La Bibliothèque de Hylst",
+                "description": "Livres, proses et poésies en liseuse hors ligne : import EPUB, signets et progression conservés sur l'appareil.",
+                "url": "https://art.hylst.fr/hylst_biblio/",
+                "image": "assets/screenshots/apps/hylst-biblio.webp"
+            },
+            {
+                "id": "lair",
+                "title": "Hylst Lair",
+                "description": "Portfolio artistique immersif : musiques, dessins, peinture numérique, pixel art, photos, vidéos et univers Atari.",
+                "url": "https://art.hylst.fr/lair/",
+                "image": "assets/screenshots/apps/lair.webp",
+                "status": "En travaux"
+            },
+            {
+                "id": "music-haven",
+                "title": "Le Havre musical d'Hylst",
+                "description": "Lecteur musical personnel : 313 pistes, métadonnées, pochettes, égaliseur et effets audio.",
+                "url": "https://art.hylst.fr/music-haven/",
+                "image": "assets/screenshots/apps/music-haven.webp",
+                "status": "En travaux"
+            },
+            {
+                "id": "spookybeats",
+                "title": "SpookyBeats",
+                "description": "19 compositions Halloween et dark fantasy : lecteur spectral, beat pad, manoir 3D et mini-jeux.",
+                "url": "https://art.hylst.fr/spookybeats/",
+                "image": "assets/screenshots/apps/spookybeats.webp"
+            },
+            {
+                "id": "cyberlink",
+                "title": "Cyber-Link",
+                "description": "Interface tactique cyber et lecteur des musiques Hylst : une démonstration graphique et sonore immersive.",
+                "url": "https://art.hylst.fr/cyberlink/",
+                "image": "assets/screenshots/apps/cyberlink.webp"
+            }
+        ]
+    },
+    {
+        "id": "apps",
+        "name": "Hylst Apps",
+        "kicker": "Outils du quotidien",
+        "domain": "apps.hylst.fr",
+        "url": "https://apps.hylst.fr/",
+        "image": "assets/screenshots/plateformes/apps.webp",
+        "description": "Des applications ciblées, complémentaires aux autres plateformes et pensées pour le quotidien : 3D, outils pratiques, création de texte et révisions.",
+        "apps": [
+            {
+                "id": "3dcreator",
+                "title": "3D Creator",
+                "description": "Créer, modéliser, visualiser et exporter des objets 3D dans le navigateur : solides paramétriques, matériaux et export.",
+                "url": "https://apps.hylst.fr/3dcreator/",
+                "image": "assets/screenshots/apps/3dcreator.webp"
+            },
+            {
+                "id": "a-votre-service",
+                "title": "À Votre Service",
+                "description": "87 outils gratuits et hors ligne en 11 suites : convertisseurs, calculatrices, finance, organisation, santé et créativité.",
+                "url": "https://apps.hylst.fr/a-votre-service/",
+                "image": "assets/screenshots/apps/a-votre-service.webp"
+            },
+            {
+                "id": "asciiverse",
+                "title": "Asciiverse",
+                "description": "Suite de création de texte 100 % front-end : art ASCII, kaomoji, glitch text et mise en forme pour les réseaux sociaux.",
+                "url": "https://apps.hylst.fr/asciiverse/",
+                "image": "assets/screenshots/apps/asciiverse.webp"
+            },
+            {
+                "id": "les-bases",
+                "title": "Avez-vous les bases ?",
+                "description": "572 leçons interactives sur la vie quotidienne : paperasse, budget, logement, santé et droits, sans compte et hors ligne.",
+                "url": "https://apps.hylst.fr/les-bases/",
+                "image": "assets/screenshots/apps/les-bases.webp"
+            },
+            {
+                "id": "cahier-de-revisions",
+                "title": "Cahier de révisions",
+                "description": "Sept matières du CE1 à la Terminale : 616 leçons et 4 958 questions, révision espacée et progression locale.",
+                "url": "https://apps.hylst.fr/cahier-de-revisions/",
+                "image": "assets/screenshots/apps/cahier-de-revisions.webp"
+            },
+            {
+                "id": "st-tools",
+                "title": "Atari ST Tools",
+                "description": "Générateurs et configurations pour Atari ST : routeur et presets locaux. Outil encore en préparation.",
+                "url": "https://apps.hylst.fr/st.tools/",
+                "image": "assets/screenshots/apps/st-tools.webp",
+                "status": "En préparation"
+            }
+        ]
+    }
+];
+
+// Plateformes et activités évoquées de façon générale
+export const OTHER_PLATFORMS_DATA = [
+    {
+        "id": "games",
+        "name": "Hylst Games",
+        "domain": "games.hylst.fr",
+        "url": "https://games.hylst.fr/",
+        "label": "Portail de jeux",
+        "image": "assets/screenshots/games-hylst-hub.webp",
+        "description": "Portail de 91 mini-jeux rétro et d'expériences jouables dans le navigateur, sans compte ni serveur de jeu : arcade, RPG, puzzle, simulation, lecteur musical et fiches D&D 5e."
+    },
+    {
+        "id": "lab",
+        "name": "Hylst Lab",
+        "domain": "lab.hylst.fr",
+        "url": "https://lab.hylst.fr/",
+        "label": "Démonstrations",
+        "image": "assets/screenshots/plateformes/lab.webp",
+        "description": "Onze démonstrations fictives de sites vitrines pour des métiers et commerces alsaciens (maison d'hôtes, artisanat, mairie, restaurant, coaching...), temporaires et non indexées."
+    },
+    {
+        "id": "gs",
+        "name": "GS Solutions Numériques",
+        "domain": "gs.solutions.numeriques.hylst.fr",
+        "url": "https://gs.solutions.numeriques.hylst.fr/",
+        "label": "Auto-entreprise",
+        "image": "assets/screenshots/plateformes/gs.webp",
+        "description": "Auto-entreprise de services numériques : création de sites web, applications et accompagnement IA pour TPE, artisans et associations."
+    }
+];
+
+// Autres projets : stage, projets historiques et archives (ouverts en modale)
+export const OTHER_PROJECTS_DATA = [
     {
         "id": "promethee-suite",
         "category": "pro",
         "title": "Suite logicielle métier souveraine (Prométhée TI)",
         "description": "Conception et développement d'un « Atelier Numérique Souverain » unifiant le système d'information technique d'une PME industrielle.<br>API asynchrone <strong>FastAPI</strong> / <strong>SQLAlchemy</strong> 2.0 sous modèle <strong>Zero-Trust</strong> (SSO OAuth2, RBAC/ABAC, Row-Level Security), synchronisation résiliente par Transactional Outbox, front <strong>React</strong> 19 / Tailwind pensé « TDAH-friendly », mode Offline-first et temps réel par WebSockets.<br><em>Informations partielles par considération de confidentialité - code non public.</em>",
-        "tech": ["FastAPI", "React", "Sécurité", "WebSockets", "Data"],
+        "tech": [
+            "FastAPI",
+            "React",
+            "Sécurité",
+            "WebSockets",
+            "Data"
+        ],
         "status": "Livré (stage, 2026)",
         "link": null,
         "image": "assets/screenshots/promethee.svg"
-    },
-    {
-        "id": "hylst-hub",
-        "category": "recent",
-        "title": "Hylst IT Learning - Plateforme & Apps",
-        "description": "Hub personnel regroupant mes applications éducatives, outils et expérimentations : apprentissage, accessibilité, sciences et arts numériques.<br><strong>13 parcours de cours interactifs</strong> en ligne (HTML, CSS, JavaScript, Python, Python Data &amp; IA, Python Web, PHP, Java, React, Node.js, Docker, DevOps, Réseaux) et plusieurs applications autonomes détaillées ci-dessous (Asciiverse, Keyboard Atlas, HylstDevToolBox, Bulle Sensorielle, CogniAI…).<br>Plateforme personnelle encore en chantier par endroits : plusieurs parcours (Data Science, IA, Cybersécurité, Green IT…) sont annoncés mais pas encore ouverts.",
-        "tech": ["Web Dev", "PWA", "Accessibilité", "EdTech"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/",
-        "image": "assets/screenshots/hylst-hub.webp"
-    },
-    {
-        "id": "brevet-2026",
-        "category": "recent",
-        "title": "Espace Réussite - Brevet 2026",
-        "description": "Application de révision du Brevet des collèges : <strong>181 modules</strong> répartis par matière (Français, Maths, Histoire-Géo, EMC, Physique-Chimie, SVT, Technologie, Oral, Méthodologie), badges à débloquer (Pythagore, Molière, Einstein…), mode « Mise en situation » (QCM de 100 questions mêlant les matières) et gamification (XP, niveaux, séries).<br>Pensée pour tous les rythmes d'apprentissage, en particulier les profils neuro-atypiques. Gratuite, sans traqueur, avec suivi de progression par chapitre.",
-        "tech": ["Web Dev", "PWA", "Accessibilité", "EdTech"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/brevet2026/",
-        "image": "assets/screenshots/hylst-brevet2026.webp"
-    },
-    {
-        "id": "guide-maths",
-        "category": "recent",
-        "title": "Guide Mathématiques Interactif",
-        "description": "Plateforme de cours de mathématiques interactifs : <strong>215 cours</strong> visant à couvrir de la maternelle au post-bac, carte conceptuelle de 126 notions reliées entre elles, simulateurs et graphes dynamiques, glossaire animé, système de progression à badges (22 badges).<br>Pédagogie « spiralaire » pensée pour limiter la surcharge cognitive - approche assumée par un auteur qui se décrit lui-même neuroatypique (TDAH/dys). Encore en version bêta, contenu partiel.",
-        "tech": ["Web Dev", "PWA", "EdTech", "Accessibilité"],
-        "status": "En ligne (bêta)",
-        "link": "https://hylst.fr/guide_maths/",
-        "image": "assets/screenshots/hylst-guide-maths.webp"
-    },
-    {
-        "id": "books-reader",
-        "category": "recent",
-        "title": "Hylst Books & Reader",
-        "description": "Bibliothèque numérique et liseuse web développées sur mesure pour une lecture immersive, accessible et sans distraction.<br>Deux essais de prospective publiés à ce jour : <strong>L'Odyssée de l'IA</strong> et sa suite <strong>L'Odyssée de l'énergie</strong>, mêlant veille technologique, analyse scientifique et narration - une vingtaine d'autres titres (romans, JDR, poésie) annoncés « bientôt ». Import de fichiers personnels (JSON, TXT, Markdown) pour lire ses propres textes.",
-        "tech": ["Web Dev", "Accessibilité", "Écriture", "IA"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/books_reader/",
-        "image": "assets/screenshots/hylst-books-reader.webp"
-    },
-    {
-        "id": "3d-creator",
-        "category": "recent",
-        "title": "3D Creator - Studio 3D dans le navigateur",
-        "description": "Application web permettant de créer, manipuler et exporter des formes 3D sans installation ni compte : onglets Objets / Créer / Presets / Caméra / Info, 24 presets géométriques annoncés, éditeur de maillage, matériaux PBR, éclairage HDR, export OBJ/JSON/CSV.<br>Stack confirmée : <strong>Next.js</strong>, <strong>React</strong>, TypeScript et <strong>Three.js</strong> (React Three Fiber). PWA 100 % front-end, open-source sous licence MIT.",
-        "tech": ["Three.js", "React", "TypeScript", "Web Dev", "PWA"],
-        "status": "En ligne (open-source MIT)",
-        "link": "https://hylst.fr/3dcreator/",
-        "image": "assets/screenshots/hylst-3dcreator.webp"
-    },
-    {
-        "id": "hylst-games",
-        "category": "recent",
-        "title": "Hylst.Games - 15 mini-jeux rétro",
-        "description": "Portail de <strong>15 mini-jeux</strong> gratuits, sans compte ni traqueur, répartis en Arcade, RPG et Puzzle/Simulation. Hommages modernisés à des classiques (<strong>Pang Genesis</strong> sur Atari ST, <strong>Galaga Legacy</strong> &amp; sa suite, <strong>Centizap</strong> façon Centipede, <strong>Serpentix</strong> façon Snake, <strong>Grid Evader</strong> façon Qix) aux côtés de créations originales (<strong>DonjonFlash</strong> &amp; sa suite - action-RPG à salles procédurales, <strong>Phandaline</strong> - RPG 3D façon campagne D&amp;D maison, <strong>SynthRider</strong>, <strong>Tidal Run</strong>, <strong>Hylst Runner</strong>, <strong>Tour de Tension</strong>, <strong>Conquête de Cases</strong>, <strong>Spinz</strong>).<br>Un terrain de jeu personnel pour explorer la logique du jeu vidéo en environnement web, du gameplay à la direction artistique.",
-        "tech": ["JavaScript", "React", "TypeScript", "Web Dev", "Game Dev"],
-        "status": "En ligne",
-        "link": "https://games.hylst.fr/",
-        "image": "assets/screenshots/games-hylst-hub.webp"
-    },
-    {
-        "id": "hylst-cogniai",
-        "category": "recent",
-        "title": "CogniAI - Guide anti-illusion de compétence",
-        "description": "Site de vulgarisation pédagogique sur le « Phantom Learning » - l'illusion de compétence que peut créer un usage passif de l'IA en apprentissage. Protocole en 4 piliers (A.C.T.E.), approche socratique, quiz et tests interactifs, bibliothèque et manifeste.<br>Contenu appuyé sur les neurosciences de l'apprentissage (effet de génération, charge cognitive) pour cultiver l'esprit critique face à l'IA plutôt que la dépendance.",
-        "tech": ["IA", "EdTech", "Cognitive Science", "Web Dev"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/cogniai/",
-        "image": "assets/screenshots/hylst-cogniai.webp"
-    },
-    {
-        "id": "hylst-bulle-sensorielle",
-        "category": "recent",
-        "title": "Bulle Sensorielle",
-        "description": "Sanctuaire numérique apaisant pensé pour les profils neuro-atypiques (TDAH, TSA, hypersensibilités) : sons, visuels apaisants, minuteur, conseils, et « Mes Bulles » - des profils personnels sauvegardables pour retrouver rapidement sa combinaison de régulation sensorielle préférée.",
-        "tech": ["Accessibilité", "Cognitive Science", "App", "Web Dev"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/bulle.sensorielle/",
-        "image": "assets/screenshots/hylst-bulle-sensorielle.webp"
-    },
-    {
-        "id": "hylst-asciiverse",
-        "category": "recent",
-        "title": "ASCIIverse Studio",
-        "description": "Suite d'outils de création de texte créatif 100 % front-end : Social Studio (aperçu de post avec compteur de caractères et hashtags), générateur d'ASCII art et de kaomoji, « Weird Text Maker », décorateur/transformateur de texte, générateur d'emojis, conversion image vers ASCII, canvas de dessin.",
-        "tech": ["Web Dev", "Créativité"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/asciiverse/",
-        "image": "assets/screenshots/hylst-asciiverse.webp"
-    },
-    {
-        "id": "hylst-keyboard-atlas",
-        "category": "recent",
-        "title": "Keyboard Atlas",
-        "description": "Application pédagogique interactive de raccourcis clavier (Windows/macOS/Linux) : clavier virtuel AZERTY affiché à l'écran, bibliothèque de 315 raccourcis classés (Productivité, Navigation, Édition, Design, Code &amp; Dev, Accessibilité…) couvrant 42 logiciels (VS Code, IntelliJ, terminal…), mode apprentissage, « Speed Run » chronométré et jeu de frappe.",
-        "tech": ["Web Dev", "EdTech", "Accessibilité"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/keyboard_atlas/",
-        "image": "assets/screenshots/hylst-keyboard-atlas.webp"
-    },
-    {
-        "id": "hylst-devtoolbox",
-        "category": "recent",
-        "title": "HylstDevToolBox",
-        "description": "Boîte à outils développeur regroupant 129 utilitaires en 7 catégories (Texte &amp; Formats, Code &amp; Analyse, Design, Utilitaires, Dates &amp; Temps, Data &amp; Backend, Mémo) : formatters JSON/SQL/CSS/XML, décodeur JWT, Base64, générateur UUID/QR code, vérificateur de contraste WCAG, cheatsheets Git/Regex/Linux.<br>100 % local - aucune donnée envoyée - avec infobulles pédagogiques sur les termes techniques.",
-        "tech": ["Web Dev"],
-        "status": "En ligne",
-        "link": "https://hylst.fr/hdtb/",
-        "image": "assets/screenshots/hylst-devtoolbox.webp"
-    },
-    {
-        "id": "hylst-neurodiversite",
-        "category": "recent",
-        "title": "Neurodiversity Explorer",
-        "description": "Plateforme éducative sur les troubles neurodéveloppementaux (dyslexie, TDAH, autisme, dyspraxie, dyscalculie…) : tableau comparatif des troubles, auto-évaluation, carte de centres de diagnostic, recherche avancée par symptôme et par âge, glossaire.<br>L'application précise explicitement que je ne suis ni neuropsychologue ni médecin - un outil de sensibilisation, pas un diagnostic.",
-        "tech": ["Web Dev", "Accessibilité", "EdTech"],
-        "status": "En ligne",
-        "link": "https://neuro-diversite.vercel.app/",
-        "image": "assets/screenshots/hylst-neurodiversite.webp"
-    },
-    {
-        "id": "hylst-a-votre-service",
-        "category": "recent",
-        "title": "À Votre Service - Suite d'outils du quotidien",
-        "description": "Suite de 86 outils pratiques en 11 catégories : convertisseurs, calculatrices, finance &amp; budget, dates &amp; temps, organisation, sécurité, créativité, carrière, santé, utilitaires de texte, gestion de données. Sauvegarde locale (IndexedDB), thème clair/sombre, installable en PWA.",
-        "tech": ["React", "TypeScript", "Web Dev", "PWA"],
-        "status": "En ligne",
-        "link": "https://a-votre-service.vercel.app/",
-        "image": "assets/screenshots/hylst-a-votre-service.webp"
-    },
-    {
-        "id": "hylst-data-explorer",
-        "category": "recent",
-        "title": "DataScienceExplorer",
-        "description": "Site personnel d'apprentissage de la data science, conçu et partagé pendant ma reconversion : parcours structuré (fondamentaux, collecte de données, programmation, traitement, analyse/visualisation, Machine Learning), cours pas à pas, blog et glossaire.<br>Explicitement en construction - accès anticipé disponible, contenu partiel.",
-        "tech": ["Python", "Data", "EdTech", "Web Dev"],
-        "status": "En cours",
-        "link": "https://data-science-explorer.vercel.app/",
-        "image": "assets/screenshots/hylst-data-explorer.webp"
     },
     {
         "id": "dev-low-level",
         "category": "recent",
         "title": "Créations demoscene et retro-computing",
         "description": "Sous le pseudo <strong>Hylst</strong>. Plateforme de cœur : <strong>Atari ST / Falcon</strong> (Code, Soundtrack/Soundchip, Pixel Art).<br>Hommage aux artistes et codeurs talentueux de la scène.<br>Également : essais d'effets PC en C/Pascal il y a 25 ans (rotozoom, tunnels, 3d mappée, bump mapping, fire effect...).<br><a href='https://demozoo.org/sceners/2341/' target='_blank'>Profil Demozoo</a>",
-        "tech": ["C", "ASM", "Graphisme", "Musique"],
+        "tech": [
+            "C",
+            "ASM",
+            "Graphisme",
+            "Musique"
+        ],
         "status": "Non terminé",
         "link": "https://demozoo.org/sceners/2341/",
         "image": "assets/screenshots/low-level.webp"
@@ -563,7 +904,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Carte d'Acquisition Vidéo",
         "description": "Réalisation d’un prototype de carte d’acquisition vidéo : conception matérielle et logicielle.",
-        "tech": ["Électronique", "Hardware", "C"],
+        "tech": [
+            "Électronique",
+            "Hardware",
+            "C"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/hardware.webp"
@@ -573,7 +918,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Robotique & Arduino",
         "description": "Programmation Arduino et participation à un club de robotique.",
-        "tech": ["Arduino", "C++", "Robotique"],
+        "tech": [
+            "Arduino",
+            "C++",
+            "Robotique"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/robotics.webp"
@@ -583,7 +932,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Organisation Événementielle",
         "description": "Organisation de conventions ludiques et d'une grande exposition d'arts visuels.",
-        "tech": ["Management", "Event", "Culture"],
+        "tech": [
+            "Management",
+            "Event",
+            "Culture"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/events.webp"
@@ -593,7 +946,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Études Technologies Laser & Optique",
         "description": "Holographie, GPS, capteurs fibre optique, télémètres lasers, réalité virtuelle.",
-        "tech": ["Optique", "Laser", "Recherche"],
+        "tech": [
+            "Optique",
+            "Laser",
+            "Recherche"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/laser.svg"
@@ -603,7 +960,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Optimisation Holographique (BTS)",
         "description": "Collaboration avec l’ENSCMU : optimisation de méthodes d’enregistrement sur supports photo-polymérisables.",
-        "tech": ["Holographie", "Chimie", "Optique"],
+        "tech": [
+            "Holographie",
+            "Chimie",
+            "Optique"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/holography.svg"
@@ -613,7 +974,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Étude Technologies Jeux Vidéo",
         "description": "Étude bibliographique sur la réalité virtuelle et les IHM dans le jeu vidéo.",
-        "tech": ["VR", "IHM", "Recherche"],
+        "tech": [
+            "VR",
+            "IHM",
+            "Recherche"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/vr.svg"
@@ -623,7 +988,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Engagement Associatif",
         "description": "Membre actif et bureau de plusieurs associations (ludiques, culturelles, techniques, humanitaires).",
-        "tech": ["Bénévolat", "Gestion", "Social"],
+        "tech": [
+            "Bénévolat",
+            "Gestion",
+            "Social"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/asso.svg"
@@ -633,7 +1002,11 @@ export const PROJECTS_DATA = [
         "category": "old",
         "title": "Conception Web (Historique)",
         "description": "Conception de plusieurs sites web à des fins personnelles, professionnelles et associatives.",
-        "tech": ["HTML", "CSS", "Webmastering"],
+        "tech": [
+            "HTML",
+            "CSS",
+            "Webmastering"
+        ],
         "status": "Terminé",
         "link": "#",
         "image": "assets/screenshots/web-old.svg"

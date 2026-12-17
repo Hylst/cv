@@ -100,147 +100,205 @@ export function renderSkills(skills) {
 
 /**
  * =============================================================================
- * SECTION PROJETS - Le Hall de la Renommee
+ * SECTION PROJETS - Portail, plateformes et applications
  * =============================================================================
  */
 
-/**
- * renderProjects - Affichage du Portfolio Heroique
- * 
- * Presente les projets comme des quetes accomplies.
- * Avec filtres, comme les categories dans un grimoire.
- * 
- * @param {Array} projects - La liste des hauts faits
- */
-export function renderProjects(projects) {
-    const container = document.getElementById('projects-list');
-    if (!container) return;
-
-    const filterBtns = document.querySelectorAll('.filter-btn');
-
-    // On branche les filtres - comme les onglets d'un livre de sorts
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filter = btn.getAttribute('data-filter');
-            renderFilteredProjects(projects, filter);
-        });
-    });
-
-    // Rendu initial - on montre tout le bestiaire
-    renderFilteredProjects(projects, 'all');
-    projectsData = projects; // Stockage local pour les modales
-
-    // -------------------------------------------------------------------------
-    // EASTER EGG NUMERO 2: Le Code Konami (le classique des classiques)
-    // Haut Haut Bas Bas Gauche Droite Gauche Droite B A
-    // Si tu connais pas, tu as rate ta vie de gamer
-    // -------------------------------------------------------------------------
-    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let konamiIndex = 0;
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === konamiCode[konamiIndex]) {
-            konamiIndex++;
-            if (konamiIndex === konamiCode.length) {
-                // 30 vies! (ou mode retro dans notre cas)
-                activateRetroMode();
-                konamiIndex = 0;
-            }
-        } else {
-            konamiIndex = 0; // Combo break!
-        }
-    });
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
-/**
- * renderFilteredProjects - Le Trieur de Quetes
- * 
- * Filtre les projets selon la categorie choisie.
- * C'est comme chercher dans son inventaire par type d'objet.
- */
-function renderFilteredProjects(projects, filter) {
-    const container = document.getElementById('projects-list');
-    if (!container) return;
+function renderAppCard(app) {
+    const image = escapeHtml(app.image || '');
+    const title = escapeHtml(app.title || '');
+    const description = escapeHtml(app.description || '');
+    const url = escapeHtml(app.url || '#');
+    const status = app.status
+        ? `<span class="app-status">${escapeHtml(app.status)}</span>`
+        : '';
 
-    // Mots-cles par filtre. On compare des tags ENTIERS et non des sous-chaines :
-    // l'ancienne version testait t.includes('ia'), donc le tag "Social" tombait
-    // dans le filtre "IA" ("soc-IA-l"), et "Graphisme" aurait suivi le meme sort.
-    const FILTRES = {
-        python: ['python', 'data', 'scikit', 'fastapi', 'pandas', 'sqlalchemy', 'machine learning'],
-        web: ['web dev', 'web', 'html', 'css', 'react', 'javascript', 'js', 'typescript', 'pwa',
-            'three.js', 'next.js', 'node.js', 'websockets', 'game dev', 'webmastering', 'accessibilité'],
-        ia: ['ia', 'ia générative', 'llm', 'gpt', 'rag', 'automatisation', 'cognitive science',
-            'edtech', 'app'],
-        hardware: ['hardware', 'électronique', 'optique', 'laser', 'arduino', 'robotique', 'c', 'c++',
-            'asm', 'holographie', 'chimie', 'vr', 'ihm', 'recherche', 'sécurité']
-    };
+    return `
+        <a class="app-card" href="${url}" target="_blank" rel="noopener noreferrer"
+           aria-label="${title} : ouvrir l'application (nouvelle fenêtre)">
+            <div class="app-image">
+                <img src="${image}" alt="" width="800" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="app-body">
+                <div class="app-header">
+                    <h4 class="app-title">${title}</h4>
+                    ${status}
+                </div>
+                <p class="app-desc">${description}</p>
+                <span class="app-link">Ouvrir l'application <span aria-hidden="true">↗</span></span>
+            </div>
+        </a>
+    `;
+}
 
-    const correspond = (projet, cles) =>
-        projet.tech.some(t => cles.includes(t.trim().toLowerCase()));
+function renderPlatformAccordion(platform) {
+    const count = platform.apps.length;
+    const label = count > 1 ? 'applications' : 'application';
+    const status = platform.status
+        ? `<span class="platform-status">${escapeHtml(platform.status)}</span>`
+        : '';
 
-    let filtered = projects;
-    if (filter === 'autres') {
-        // Categorie de recuperation, calculee et non declaree : tout projet
-        // qu'aucun filtre technique ne retient reste accessible. Aucun projet
-        // ne peut donc disparaitre silencieusement de la navigation.
-        filtered = projects.filter(p =>
-            !Object.values(FILTRES).some(cles => correspond(p, cles))
-        );
-    } else if (filter !== 'all') {
-        filtered = projects.filter(p => correspond(p, FILTRES[filter] || []));
-    }
+    return `
+        <details class="platform-accordion reveal">
+            <summary>
+                <img class="platform-thumb" src="${escapeHtml(platform.image)}" alt="" width="112" height="59" loading="lazy" decoding="async">
+                <h3 class="platform-title">${escapeHtml(platform.name)} <span class="platform-domain">${escapeHtml(platform.domain)}</span></h3>
+                <span class="platform-kicker">${escapeHtml(platform.kicker)}</span>
+                <span class="platform-meta">
+                    ${status}
+                    <span class="platform-count">${count} ${label}</span>
+                </span>
+            </summary>
+            <div class="platform-body">
+                <p class="platform-desc">${processText(escapeHtml(platform.description))}</p>
+                <div class="apps-grid">
+                    ${platform.apps.map(renderAppCard).join('')}
+                </div>
+            </div>
+        </details>
+    `;
+}
 
-    // Un filtre qui ne renvoie rien doit le dire, pas afficher une grille vide
-    if (filtered.length === 0) {
-        container.innerHTML = `
-            <p class="section-notice">Aucun projet dans cette catégorie pour le moment.</p>
-        `;
-        return;
-    }
+function renderOtherPlatformCard(platform) {
+    const title = escapeHtml(platform.name || '');
+    const description = escapeHtml(platform.description || '');
+    const url = escapeHtml(platform.url || '#');
+    const image = escapeHtml(platform.image || '');
+    const label = platform.label
+        ? `<span class="app-status app-status-info">${escapeHtml(platform.label)}</span>`
+        : '';
 
-    // Template pour chaque carte projet - comme une fiche de monstre.
-    // L'image est purement decorative (alt vide) : le titre juste en dessous
-    // dit deja de quoi il s'agit, inutile de le faire repeter par le lecteur d'ecran.
-    const renderCard = (project) => `
-        <article class="project-card reveal" data-id="${project.id}" role="button" tabindex="0"
-                 aria-label="${project.title} - ouvrir le détail">
+    return `
+        <a class="app-card other-platform-card" href="${url}" target="_blank" rel="noopener noreferrer"
+           aria-label="${title} : ouvrir le site (nouvelle fenêtre)">
+            <div class="app-image">
+                <img src="${image}" alt="" width="800" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="app-body">
+                <div class="app-header">
+                    <h4 class="app-title">${title}</h4>
+                    ${label}
+                </div>
+                <p class="app-desc">${description}</p>
+                <span class="app-link">Découvrir <span class="app-domain-inline">${escapeHtml(platform.domain || '')}</span> <span aria-hidden="true">↗</span></span>
+            </div>
+        </a>
+    `;
+}
+
+function renderLegacyProjectCard(project) {
+    const title = escapeHtml(project.title || '');
+    return `
+        <article class="project-card" data-id="${escapeHtml(project.id)}" role="button" tabindex="0"
+                 aria-label="${title} - ouvrir le détail">
             <div class="project-image">
-                <img src="${project.image}" alt="" loading="lazy" decoding="async" width="800" height="400">
+                <img src="${escapeHtml(project.image)}" alt="" loading="lazy" decoding="async" width="800" height="400">
             </div>
             <div class="project-content">
-                <h3 class="project-title">${project.title}</h3>
+                <h3 class="project-title">${title}</h3>
                 <p class="project-desc">${processText(project.description)}</p>
                 <div class="project-tags">
-                    ${project.tech.map(t => `<span class="project-tag">${t}</span>`).join('')}
+                    ${project.tech.map(t => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}
                 </div>
             </div>
         </article>
     `;
+}
+
+/**
+ * renderProjects - Projets en cours : portail, plateformes et applications
+ *
+ * Affiche le portail hylst.fr en tête, puis une accordéon par plateforme
+ * (contenu replié par défaut, progressif) avec ses applications en cartes.
+ * Une section repliable « Autres plateformes » évoque Games, Lab et GS
+ * Solutions Numériques, puis « Autres projets » conserve le stage et les
+ * projets historiques (ouverts en modale).
+ */
+export function renderProjects(portal, platforms, otherPlatforms, otherProjects) {
+    const container = document.getElementById('projects-list');
+    if (!container) return;
+
+    projectsData = otherProjects || [];
+
+    const portalHtml = portal ? `
+        <a class="portal-banner reveal" href="${escapeHtml(portal.url)}" target="_blank" rel="noopener noreferrer"
+           aria-label="${escapeHtml(portal.name)} : ${escapeHtml(portal.linkLabel)} (nouvelle fenêtre)">
+            <span class="portal-banner-label">${escapeHtml(portal.label)}</span>
+            <span class="portal-banner-title">${escapeHtml(portal.name)} <span class="portal-banner-domain">${escapeHtml(portal.domain)}</span></span>
+            <span class="portal-banner-desc">${escapeHtml(portal.description)}</span>
+            <span class="portal-banner-cta">${escapeHtml(portal.linkLabel)} <span aria-hidden="true">↗</span></span>
+        </a>
+    ` : '';
+
+    const platformsHtml = (platforms || []).map(renderPlatformAccordion).join('');
+
+    const otherPlatformsHtml = (otherPlatforms && otherPlatforms.length) ? `
+        <details class="platform-accordion other-platforms-accordion reveal">
+            <summary>
+                <h3 class="platform-title">Autres plateformes</h3>
+                <span class="platform-kicker">Hylst Games, Hylst Lab et GS Solutions Numériques</span>
+                <span class="platform-meta">
+                    <span class="platform-count">${otherPlatforms.length} plateformes</span>
+                </span>
+            </summary>
+            <div class="platform-body">
+                <div class="apps-grid other-platforms-grid">
+                    ${otherPlatforms.map(renderOtherPlatformCard).join('')}
+                </div>
+            </div>
+        </details>
+    ` : '';
+
+    const otherProjectsHtml = (otherProjects && otherProjects.length) ? `
+        <details class="platform-accordion other-projects-accordion reveal">
+            <summary>
+                <h3 class="platform-title">Autres projets</h3>
+                <span class="platform-kicker">Stage, projets historiques et archives</span>
+                <span class="platform-meta">
+                    <span class="platform-count">${otherProjects.length} projets</span>
+                </span>
+            </summary>
+            <div class="platform-body">
+                <div class="projects-grid">
+                    ${otherProjects.map(renderLegacyProjectCard).join('')}
+                </div>
+            </div>
+        </details>
+    ` : '';
 
     container.innerHTML = `
-        <div class="projects-grid-inner">
-            ${filtered.map(renderCard).join('')}
+        <div class="projects-root">
+            ${portalHtml}
+            <div class="platforms-list">
+                ${platformsHtml}
+                ${otherPlatformsHtml}
+                ${otherProjectsHtml}
+            </div>
         </div>
     `;
 
-    // Activation clavier ET souris, sans handler inline (une CSP stricte les
-    // interdirait). Espace autant qu'Entree : c'est ce qu'attend un vrai bouton.
+    // Les cartes « Autres projets » ouvrent la modale existante, au clic et au clavier.
     container.querySelectorAll('.project-card').forEach(card => {
         const open = () => openModal(card.dataset.id);
         card.addEventListener('click', open);
         card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-                e.preventDefault(); // sinon Espace fait defiler la page
+                e.preventDefault();
                 open();
             }
         });
     });
 
-    // Animation d'apparition progressive
-    observeElements(container.querySelectorAll('.project-card'));
+    observeElements(container.querySelectorAll('.portal-banner, .platform-accordion'));
 }
 
 /**

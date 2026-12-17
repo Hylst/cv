@@ -418,7 +418,8 @@
     .timeline-card,
     .skill-category,
     .collapsible-card,
-    .project-card {
+    .project-card,
+    .platform-accordion {
         page-break-inside: avoid;
         break-inside: avoid;
     }
